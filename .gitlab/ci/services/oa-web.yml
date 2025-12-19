@@ -1,0 +1,30 @@
+include:
+  - local: .gitlab/ci/templates/build-template.yml
+  - local: .gitlab/ci/templates/update-gitops-template.yml
+
+.build_rules: &build_rules
+  - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "develop"'
+    changes:
+      - app/**/*
+      - public/**/*
+      - server/**/*
+      - shared/**/*
+      - nuxt.config.ts
+      - package.json
+      - tsconfig.json
+
+  - if: '$CI_PIPELINE_SOURCE == "web" && $SERVICE_BUILD == "oa-web"'
+  - when: never
+
+build_oa_web:
+  extends: .build
+  variables:
+    SERVICE_NAME: oa-web
+  rules: *build_rules
+
+
+update_git_ops_oa_web:
+  extends: .update-git-ops
+  variables:
+    SERVICE_NAME: oa-web
+  rules: *build_rules

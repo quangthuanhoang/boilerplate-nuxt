@@ -1,0 +1,23 @@
+.build:
+  stage: build
+  image:
+    name: docker:25
+    entrypoint: [""]
+  services:
+    - name: docker:25-dind
+      command: ["--tls=false", "--mtu=1400"]
+
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    IMAGE_NAME: "$REGISTRY_URL/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"
+
+  script:
+    - echo "Login registry..."
+    - docker login -u "$REGISTRY_USER" -p "$REGISTRY_PASSWORD" "$REGISTRY_URL"
+
+    - echo "Build image..."
+    - docker build -t "$IMAGE_NAME" .
+
+    - echo "Push image..."
+    - docker push "$IMAGE_NAME"

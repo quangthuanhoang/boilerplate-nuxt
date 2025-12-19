@@ -1,0 +1,13 @@
+stages:
+  - build
+  - update-git-ops
+
+include:
+  - local: .gitlab/ci/services/oa-web.yml
+
+variables:
+  SERVICE_BUILD:
+    value: "oa-web"
+    description: "Chọn service muốn build"
+    options:
+      - "oa-web"

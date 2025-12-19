@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "sans-serif";
+  --color-primary: #203368;
+}
+
+/* layer custom */
+@layer components {
+  .ant-menu .ant-menu-title-content {
+    @apply uppercase;
+  }
+  .ant-card {
+    @apply shadow-sm!;
+  }
+  .oa-card-table {
+    .ant-card-body {
+      @apply p-0! rounded!;
+      padding-bottom: 0.25rem !important;
+      table {
+        @apply border-0 rounded-md!;
+        .ant-table-placeholder {
+          td {
+            @apply border-0!;
+          }
+        }
+      }
+      .ant-pagination {
+        @apply px-4!;
+      }
+    }
+  }
+
+  :deep(#left-side-menu.ant-menu-dark) {
+    background: transparent !important;
+  }
+
+  :deep(#left-side-menu.ant-menu-dark .ant-menu-sub) {
+    background: transparent !important;
+  }
+
+  #left-side-menu .ant-menu-item:hover {
+    background: #FF9800 !important;
+  }
+
+  .ant-menu-dark.ant-menu-inline .ant-menu-sub.ant-menu-inline {
+    background: transparent !important;
+  }
+
+  #left-side-menu .ant-menu-title-content, #left-side-menu .tabler-icon {
+    @apply text-white!;
+  }
+
+  #left-side-menu .ant-menu-item-selected {
+    background-color: #FF9800 !important;
+  }
+
+  .ant-table-thead > tr > th {
+    @apply whitespace-nowrap py-2!;
+  }
+
+  .oa-btn-outline {
+    color: #2b7fff !important;
+    background-color: color-mix(in oklab, #2b7fff 10%, transparent) !important;
+    border-color: color-mix(in oklab, #2b7fff 10%, transparent) !important;
+  }
+  .oa-btn-outline:hover {
+    color: #ffffff !important;
+    background-color: #2b7fff !important;
+  }
+}

@@ -1,0 +1,17 @@
+.update-git-ops:
+  stage: update-git-ops
+  image: alpine:3.20
+  variables:
+    GITOPS_REPO: "https://gitlab-ci-token:${CI_GITOPS_TOKEN}@gitlab.dnpwater.vn/one-auto/one-auto-gitops.git"
+    GITOPS_PATH: "frontend/application/${SERVICE_NAME}.yaml"
+  script:
+    - apk add --no-cache git yq
+    - git config --global user.email "ci-bot@gitlab.dnpwater.vn"
+    - git config --global user.name "CI Bot"
+    - git clone $GITOPS_REPO gitops
+    - cd gitops
+    - yq e -i '.spec.source.helm.valuesObject.tag = "'"$CI_COMMIT_SHORT_SHA"'"' frontend/application/$SERVICE_NAME.yaml
+    - git add $GITOPS_PATH
+    - git commit -m "chore(update image for $SERVICE_NAME to $CI_COMMIT_SHORT_SHA)"
+    - git push origin main
+    - echo "GitOps repo updated successfully!"

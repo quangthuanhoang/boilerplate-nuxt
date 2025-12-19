@@ -1,0 +1,7 @@
+export interface BaseInterface {
+    createdAt: string
+    updatedAt: string
+    createdBy: string
+    updatedBy: string
+  }
+  
